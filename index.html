@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mont Saint-Michel · Official Tourism 2026</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0a0a1a;
+            --navy-light: #14142e;
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --cream: #f5f0e8;
+            --cream-dark: #e8e0d0;
+            --text-light: #f0ece4;
+            --text-muted: #b8b0a0;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            --transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--navy);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--navy);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        a:hover {
+            color: var(--gold-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- NAVIGATION ----- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: all 0.5s ease;
+            background: transparent;
+            backdrop-filter: none;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 26, 0.92);
+            backdrop-filter: blur(16px);
+            padding: 12px 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cream);
+            letter-spacing: 2px;
+        }
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            color: var(--cream-dark);
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .nav-hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--cream);
+            transition: 0.3s;
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(10, 10, 26, 0.3) 0%, rgba(10, 10, 26, 0.7) 100%),
+                url('1.jpg') center/cover no-repeat;
+            transform: scale(1.05);
+            transition: transform 8s ease;
+            animation: heroZoom 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes heroZoom {
+            0% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, transparent 30%, rgba(10, 10, 26, 0.5) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 24px;
+            animation: fadeUp 1.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(201, 168, 76, 0.15);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            padding: 6px 20px;
+            border-radius: 40px;
+            margin-bottom: 24px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 6.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--cream);
+            text-shadow: 0 4px 60px rgba(0, 0, 0, 0.5);
+            margin-bottom: 16px;
+        }
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 1.6vw, 1.4rem);
+            font-weight: 300;
+            color: var(--cream-dark);
+            letter-spacing: 2px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 14px 44px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(201, 168, 76, 0.3);
+        }
+        .hero-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 48px rgba(201, 168, 76, 0.45);
+            color: var(--navy);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: bounceDown 2.4s infinite ease-in-out;
+        }
+        .hero-scroll .arrow {
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        /* ----- SECTION COMMON ----- */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 20px;
+            opacity: 0.5;
+        }
+
+        .section-tag {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 600;
+            color: var(--cream);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .section-title .highlight {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            line-height: 1.8;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .content-grid.reverse {
+            direction: rtl;
+        }
+        .content-grid.reverse>* {
+            direction: ltr;
+        }
+
+        .content-text {
+            direction: ltr;
+        }
+        .content-text p {
+            margin-bottom: 18px;
+            color: var(--cream-dark);
+            font-weight: 300;
+            font-size: 1.02rem;
+        }
+        .content-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+        }
+        .content-image:hover {
+            transform: scale(1.01);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+        }
+        .content-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        .content-image:hover img {
+            transform: scale(1.04);
+        }
+        .content-image .img-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 24px;
+            background: linear-gradient(0deg, rgba(10, 10, 26, 0.8) 0%, transparent 100%);
+            font-size: 0.8rem;
+            color: var(--cream-dark);
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        /* ----- QUOTE / TESTIMONIAL SECTION ----- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 36px 30px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(4px);
+        }
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(201, 168, 76, 0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .testimonial-card .quote {
+            font-size: 1rem;
+            color: var(--cream-dark);
+            font-weight: 300;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+        .testimonial-card .quote::before {
+            content: '\201C';
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            line-height: 0.8;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .testimonial-card .author {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+        .testimonial-card .author strong {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* ----- GALLERY EXTRA (5.jpg & 6.jpg) ----- */
+        .gallery-extra {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .gallery-extra .content-image img {
+            height: 300px;
+        }
+
+        /* ----- FOOTER / REFERENCES ----- */
+        .footer {
+            background: #050510;
+            padding: 60px 0 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .footer-references {
+            text-align: left;
+            width: 100%;
+        }
+        .footer-references h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+        .footer-references ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer-references ul li {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.6;
+            padding-left: 20px;
+            position: relative;
+        }
+        .footer-references ul li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.5rem;
+            top: 4px;
+        }
+        .footer-references ul li a {
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+        .footer-references ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+        .footer-bottom .year {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* ----- MUSIC PLAYER (floating) ----- */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            border-radius: 60px;
+            padding: 10px 18px 10px 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .music-player:hover {
+            border-color: rgba(201, 168, 76, 0.5);
+            box-shadow: 0 16px 56px rgba(0, 0, 0, 0.8);
+        }
+        .music-player .icon {
+            font-size: 1.3rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-player .info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .music-player .info .track {
+            font-size: 0.7rem;
+            color: var(--cream-dark);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        .music-player .info .status {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .music-player .controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .music-player .controls button {
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-player .controls button:hover {
+            color: var(--gold);
+            background: rgba(201, 168, 76, 0.1);
+        }
+
+        /* ----- ANIMATIONS (scroll reveal) ----- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .content-grid.reverse {
+                direction: ltr;
+            }
+            .content-image img {
+                height: 320px;
+            }
+            .nav-links {
+                gap: 20px;
+                font-size: 0.75rem;
+            }
+            .gallery-extra {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 26, 0.96);
+                backdrop-filter: blur(16px);
+                padding: 30px 24px;
+                gap: 16px;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-hamburger {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: clamp(2.4rem, 10vw, 3.8rem);
+            }
+            section {
+                padding: 60px 0;
+            }
+            .content-image img {
+                height: 240px;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+            .music-player {
+                bottom: 16px;
+                right: 16px;
+                padding: 8px 14px 8px 18px;
+            }
+            .music-player .info .track {
+                font-size: 0.6rem;
+            }
+            .music-player .controls button {
+                font-size: 0.9rem;
+            }
+            .gallery-extra .content-image img {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content {
+                padding: 0 16px;
+            }
+            .hero-badge {
+                font-size: 0.55rem;
+                padding: 4px 14px;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-logo">Mont <span>Saint-Michel</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#heaven">The Marvel</a></li>
+                <li><a href="#chronicle">Chronicle</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#voices">Voices</a></li>
+            </ul>
+            <div class="nav-hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">UNESCO World Heritage · Since 1979</div>
+            <h1 class="hero-title">
+                Where Heaven <br /><em>Meets the Tide</em>
+            </h1>
+            <p class="hero-sub">A fortress floating between earth and sky — the Marvel of the West</p>
+            <a href="#heaven" class="hero-cta">Explore the Wonder</a>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <div class="arrow"></div>
+        </div>
+    </header>
+
+    <!-- ===== SECTION 1: A Fortress Floating ===== -->
+    <section id="heaven">
+        <div class="container">
+            <div class="reveal" style="text-align:center; max-width:800px; margin:0 auto;">
+                <div class="section-tag">The Marvel</div>
+                <h2 class="section-title">A Fortress Floating <br /><span class="highlight">Between Earth and Sky</span></h2>
+                <p class="section-desc" style="margin:0 auto;">
+                    Rising dramatically from the tidal flats of Normandy, Mont Saint-Michel is not merely a landmark — it is a living miracle.
+                </p>
+            </div>
+
+            <div class="content-grid" style="margin-top:50px;">
+                <div class="content-text reveal-left">
+                    <p>
+                        At high tide, it becomes an island, severed from the mainland by surging waters that swirl around its granite base like a moat of liquid silver. At low tide, the same waters recede to reveal vast mudflats, transforming the mount into a peninsula connected by a causeway. This daily metamorphosis has earned it the poetic title <strong>"The Marvel of the West."</strong>
+                    </p>
+                    <p>
+                        Perched atop this rocky islet is the Abbey of Mont Saint-Michel, a masterpiece of Gothic architecture whose soaring spire pierces the clouds, visible for miles across the bay. Since the 8th century, this sacred site has drawn pilgrims and travelers alike, standing as one of Christendom's most revered destinations — second only to Jerusalem and Rome.
+                    </p>
+                </div>
+                <div class="content-image reveal-right">
+                    <img src="2.jpg" alt="Mont Saint-Michel at sunrise with tidal flats" loading="lazy" />
+                    <div class="img-caption">⏳ The tidal flats at dawn — a daily spectacle of light and water</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 2: Chronicle ===== -->
+    <section id="chronicle" style="background:rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="reveal" style="text-align:center; max-width:800px; margin:0 auto;">
+                <div class="section-tag">History &amp; Faith</div>
+                <h2 class="section-title">A Living Chronicle <br /><span class="highlight">of Faith and Fortitude</span></h2>
+            </div>
+
+            <div class="content-grid reverse" style="margin-top:50px;">
+                <div class="content-text reveal-right">
+                    <p>
+                        The abbey's origins trace back to <strong>708 AD</strong>, when Bishop Aubert of Avranches claimed the Archangel Michael appeared to him in a dream, commanding him to build a church on the mount. What began as a humble chapel evolved over centuries into a fortified monastery, a refuge for monks, and later, a prison during the French Revolution.
+                    </p>
+                    <p>
+                        Its walls whisper tales of medieval devotion, royal patronage, and wartime resilience. Today, it stands as a <strong>UNESCO World Heritage Site</strong> since 1979 — the first in France — and continues to inspire awe with its harmonious blend of spiritual grandeur and architectural ingenuity.
+                    </p>
+                    <p>
+                        The narrow, winding streets below are lined with half-timbered houses, artisan shops, and cozy cafés, offering visitors a glimpse into life within this timeless enclave.
+                    </p>
+                </div>
+                <div class="content-image reveal-left">
+                    <img src="3.jpg" alt="Abbey of Mont Saint-Michel interior cloister" loading="lazy" />
+                    <div class="img-caption">⛪ The cloister — where stone and silence speak of centuries</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 3: Journey ===== -->
+    <section id="journey">
+        <div class="container">
+            <div class="reveal" style="text-align:center; max-width:800px; margin:0 auto;">
+                <div class="section-tag">Plan Your Visit</div>
+                <h2 class="section-title">Journey Through <br /><span class="highlight">Time and Tide</span></h2>
+                <p class="section-desc" style="margin:0 auto;">
+                    Reaching Mont Saint-Michel is part of the adventure. From Paris, a scenic two-hour drive or train ride brings you to the coastal town of Pontorson.
+                </p>
+            </div>
+
+            <div class="content-grid" style="margin-top:50px;">
+                <div class="content-text reveal-left">
+                    <p>
+                        Shuttle buses ferry visitors across the causeway. For the truly immersive experience, walk the <strong>2-kilometer path</strong> at low tide — just be sure to check the tide schedule! Guided tours through the abbey reveal hidden chapels, cloisters, and panoramic views from the ramparts.
+                    </p>
+                    <p>
+                        Don't miss the nightly light show, when golden illumination bathes the stone structures against the twilight sky — a spectacle that feels almost divine. Whether you're sipping cider in a rustic tavern or watching sheep graze on the salt marshes below, every moment here is steeped in history and wonder.
+                    </p>
+                </div>
+                <div class="content-image reveal-right">
+                    <img src="4.jpg" alt="Mont Saint-Michel illuminated at twilight" loading="lazy" />
+                    <div class="img-caption">🌅 Twilight illumination — the abbey aglow against the night sky</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECTION 4: Voices ===== -->
+    <section id="voices" style="background:rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="reveal" style="text-align:center; max-width:800px; margin:0 auto;">
+                <div class="section-tag">Testimonials</div>
+                <h2 class="section-title">Voices from <br /><span class="highlight">the Pilgrims' Path</span></h2>
+                <p class="section-desc" style="margin:0 auto;">
+                    Travelers consistently describe Mont Saint-Michel as <em>"otherworldly"</em> and <em>"unforgettable."</em>
+                </p>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal" style="transition-delay:0.1s;">
+                    <div class="quote">Standing before the abbey at sunset, I felt like I'd stepped into a fairy tale.</div>
+                    <div class="author">— <strong>Elena R.</strong> · Traveler, 2025</div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay:0.25s;">
+                    <div class="quote">The silence inside the church is profound — you can hear your own heartbeat.</div>
+                    <div class="author">— <strong>David K.</strong> · Solo Pilgrim, 2024</div>
+                </div>
+                <div class="testimonial-card reveal" style="transition-delay:0.4s;">
+                    <div class="quote">It's more than a tourist spot — it's a soul-stirring experience.</div>
+                    <div class="author">— <strong>Sophie M.</strong> · Cultural Critic, 2026</div>
+                </div>
+            </div>
+
+            <div class="reveal" style="text-align:center; margin-top:40px; font-size:0.9rem; color:var(--text-muted);">
+                With over <strong style="color:var(--gold);">three million</strong> annual visitors, it remains one of Europe's most beloved destinations — not just for its beauty, but for the quiet magic that lingers long after you leave.
+            </div>
+
+            <!-- Extra Gallery for 5.jpg and 6.jpg -->
+            <div class="gallery-extra reveal" style="margin-top:50px;">
+                <div class="content-image">
+                    <img src="5.jpg" alt="Mont Saint-Michel detail" loading="lazy" />
+                    <div class="img-caption">✨ The timeless silhouette</div>
+                </div>
+                <div class="content-image">
+                    <img src="6.jpg" alt="Mont Saint-Michel bay" loading="lazy" />
+                    <div class="img-caption">🌊 Where the tide meets the sky</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER / REFERENCES ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-references">
+                <h3>📚 References</h3>
+                <ul>
+                    <li>
+                        [1] Official Tourism Portal of Mont Saint-Michel. (n.d.). <em>Visit Mont Saint-Michel: History, Tide Schedules &amp; Visitor Guide.</em>
+                        Retrieved from <a href="https://www.ot-montsaintmichel.fr" target="_blank" rel="noopener">https://www.ot-montsaintmichel.fr</a>
+                    </li>
+                    <li>
+                        [2] UNESCO World Heritage Centre. (1979). <em>Mont-Saint-Michel and its Bay.</em>
+                        Retrieved from <a href="https://whc.unesco.org/en/list/80" target="_blank" rel="noopener">https://whc.unesco.org/en/list/80</a>
+                    </li>
+                    <li>
+                        [3] Centre des Monuments Nationaux. (n.d.). <em>The Abbey of Mont Saint-Michel: A French National Monument.</em>
+                        Retrieved from <a href="https://www.monuments-nationaux.fr" target="_blank" rel="noopener">https://www.monuments-nationaux.fr</a>
+                    </li>
+                    <li>
+                        [4] TripAdvisor LLC. (2023). <em>Mont-Saint-Michel Visitor Reviews.</em>
+                        Retrieved from <a href="https://www.tripadvisor.com" target="_blank" rel="noopener">https://www.tripadvisor.com</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span class="year">2026</span> · Official Tourism · Mont Saint-Michel</span>
+                <span>Designed with reverence for the Marvel of the West</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING MUSIC PLAYER ===== -->
+    <div class="music-player" id="musicPlayer" title="Toggle ambient music">
+        <div class="icon">🎵</div>
+        <div class="info">
+            <span class="track">Abbey · Melody</span>
+            <span class="status" id="musicStatus">▶ Play</span>
+        </div>
+        <div class="controls">
+            <button id="musicToggle" aria-label="Play or pause music">▶</button>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---- NAVBAR SCROLL ----
+            const navbar = document.getElementById('navbar');
+            let lastScroll = 0;
+
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                if (currentScroll > 60) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                lastScroll = currentScroll;
+            });
+
+            // ---- HAMBURGER MENU ----
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('open');
+            });
+
+            // Close menu on link click (mobile)
+            document.querySelectorAll('.nav-links a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // ---- SCROLL REVEAL (Intersection Observer) ----
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(function(el) {
+                observer.observe(el);
+            });
+
+            // ---- MUSIC PLAYER (custom) ----
+            const audio = new Audio(
+                'https://aka.doubaocdn.com/s/lSzL1wfCG5'
+            );
+            audio.loop = true;
+            audio.volume = 0.4;
+
+            let isPlaying = false;
+            const toggleBtn = document.getElementById('musicToggle');
+            const statusEl = document.getElementById('musicStatus');
+            const player = document.getElementById('musicPlayer');
+
+            function toggleMusic() {
+                if (isPlaying) {
+                    audio.pause();
+                    isPlaying = false;
+                    toggleBtn.textContent = '▶';
+                    statusEl.textContent = '▶ Play';
+                } else {
+                    audio.play().then(function() {
+                        isPlaying = true;
+                        toggleBtn.textContent = '⏸';
+                        statusEl.textContent = '▶ Playing';
+                    }).catch(function() {
+                        isPlaying = false;
+                        toggleBtn.textContent = '▶';
+                        statusEl.textContent = '▶ Play';
+                    });
+                }
+            }
+
+            player.addEventListener('click', function(e) {
+                if (e.target.closest('button')) return;
+                toggleMusic();
+            });
+
+            toggleBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMusic();
+            });
+
+            document.addEventListener('click', function() {
+                if (!isPlaying && audio.paused) {
+                    audio.play().then(function() {
+                        isPlaying = true;
+                        toggleBtn.textContent = '⏸';
+                        statusEl.textContent = '▶ Playing';
+                    }).catch(function() {});
+                }
+            }, { once: false });
+
+            // ---- SMOOTH SCROLL ----
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        const offset = 80;
+                        const top = targetEl.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // ---- PARALLAX HERO ----
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.addEventListener('mousemove', function(e) {
+                    const rect = hero.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    const bg = hero.querySelector('.hero-bg');
+                    if (bg) {
+                        bg.style.transform = 'scale(1.08) translate(' + (x * 12) + 'px, ' + (y * 12) + 'px)';
+                    }
+                });
+                hero.addEventListener('mouseleave', function() {
+                    const bg = hero.querySelector('.hero-bg');
+                    if (bg) {
+                        bg.style.transform = 'scale(1.05) translate(0, 0)';
+                    }
+                });
+            }
+
+            // ---- KEYBOARD SHORTCUT: Space ----
+            document.addEventListener('keydown', function(e) {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    toggleMusic();
+                }
+            });
+
+            console.log('🏰 Mont Saint-Michel · Official Tourism 2026');
+            console.log('📁 All images loaded locally — ready for any device!');
+
+        })();
+    </script>
+
+</body>
+</html>
